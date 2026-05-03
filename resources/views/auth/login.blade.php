@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login – ServisKu</title>
+    <title>Login – Piksel</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -116,8 +117,9 @@
 </head>
 <body>
     <div class="login-box">
-        <div class="login-logo">📱 <span>Servis</span>Ku</div>
-        <p class="login-sub">Sistem Manajemen Servis HP</p>
+        <img src="{{ asset('images/logoputih.png') }}" alt="Logo" style="display:block;margin:0 auto auto;width:240px;">
+        {{-- <div class="login-logo">📱 <span>PIKSEL</span> --}}
+        {{-- <p class="login-sub">Android-Iphone-Tablet</p> --}}
 
         @if($errors->any())
             <div class="alert-error">{{ $errors->first() }}</div>
@@ -135,12 +137,6 @@
             </div>
             <button type="submit" class="btn-login">Masuk →</button>
         </form>
-
-        <div class="hint">
-            <p>📋 <strong>Akun Demo:</strong></p>
-            <p>Layanan: <code>layanan@servis.com</code> / <code>password</code></p>
-            <p>Teknisi: <code>teknisi@servis.com</code> / <code>password</code></p>
-        </div>
 
         <a href="{{ route('tracking.index') }}" class="tracking-link">🔍 Cek status servis tanpa login →</a>
     </div>

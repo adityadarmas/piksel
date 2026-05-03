@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Servis – ServisKu')
+@section('title', 'Detail Servis – Piksel')
 
 @section('content')
 <div class="page-header">
@@ -15,16 +15,16 @@
     <div class="card">
         <div class="card-header">Informasi Pelanggan</div>
         <div class="card-body">
-            @include('_partials.info-row', ['label' => 'Nama', 'value' => $servis->nama_pelanggan])
-            @include('_partials.info-row', ['label' => 'No. HP', 'value' => $servis->no_hp_pelanggan])
+            @include('shared.info-row', ['label' => 'Nama', 'value' => $servis->nama_pelanggan])
+            @include('shared.info-row', ['label' => 'No. HP', 'value' => $servis->no_hp_pelanggan])
         </div>
     </div>
     <div class="card">
         <div class="card-header">Informasi HP</div>
         <div class="card-body">
-            @include('_partials.info-row', ['label' => 'Merk', 'value' => $servis->merk_hp])
-            @include('_partials.info-row', ['label' => 'Model', 'value' => $servis->model_hp])
-            @include('_partials.info-row', ['label' => 'Warna', 'value' => $servis->warna_hp ?? '-'])
+            @include('shared.info-row', ['label' => 'Merk', 'value' => $servis->merk_hp])
+            @include('shared.info-row', ['label' => 'Model', 'value' => $servis->model_hp])
+            @include('shared.info-row', ['label' => 'Warna', 'value' => $servis->warna_hp ?? '-'])
         </div>
     </div>
 </div>
@@ -35,13 +35,13 @@
         <div class="card-body">
             <div style="margin-bottom:0.75rem;">
                 <span style="font-size:0.8rem;color:var(--text-muted);">Status</span>
-                <div style="margin-top:4px;"><span class="badge badge-{{ $servis->status }}">{{ $servis->status_label }}</span></div>
+                <div style="margin-top:4px;"><span class="badge {{ $servis->status_css_class }}">{{ $servis->status_icon }} {{ $servis->status_label }}</span></div>
             </div>
-            @include('_partials.info-row', ['label' => 'Estimasi Biaya', 'value' => $servis->estimasi_biaya ? 'Rp '.number_format($servis->estimasi_biaya,0,',','.') : '-'])
-            @include('_partials.info-row', ['label' => 'Biaya Final', 'value' => $servis->biaya_final ? 'Rp '.number_format($servis->biaya_final,0,',','.') : '-'])
-            @include('_partials.info-row', ['label' => 'Tgl Masuk', 'value' => $servis->tanggal_masuk->format('d M Y H:i')])
+            @include('shared.info-row', ['label' => 'Estimasi Biaya', 'value' => $servis->estimasi_biaya ? 'Rp '.number_format($servis->estimasi_biaya,0,',','.') : '-'])
+            @include('shared.info-row', ['label' => 'Biaya Final', 'value' => $servis->biaya_final ? 'Rp '.number_format($servis->biaya_final,0,',','.') : '-'])
+            @include('shared.info-row', ['label' => 'Tgl Masuk', 'value' => $servis->tanggal_masuk->format('d M Y H:i')])
             @if($servis->tanggal_selesai)
-                @include('_partials.info-row', ['label' => 'Tgl Selesai', 'value' => $servis->tanggal_selesai->format('d M Y H:i')])
+                @include('shared.info-row', ['label' => 'Tgl Selesai', 'value' => $servis->tanggal_selesai->format('d M Y H:i')])
             @endif
         </div>
     </div>
@@ -59,6 +59,6 @@
 </div>
 
 {{-- Timeline Riwayat --}}
-@include('_partials.timeline', ['riwayat' => $servis->riwayatStatus])
+@include('shared.timeline', ['riwayat' => $servis->riwayatStatus])
 
 @endsection

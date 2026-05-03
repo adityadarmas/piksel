@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Get-Content 'd:/servis-hp/resources/views/nota-servis.blade.php' | Select-Object -Index \\(462..470\\)\")",
+      "Bash(php -r ' *)",
+      "Bash(php \"d:/servis-hp/artisan\" make:migration add_tipe_sandi_to_servis_hp --path=database/migrations)",
+      "Bash(php \"d:/servis-hp/artisan\" migrate --force)",
+      "Bash(sed -i \"s/_partials\\\\./shared\\\\./g\" \"d:/servis-hp/resources/views/layanan/show.blade.php\")",
+      "Bash(sed -i \"s/_partials\\\\./shared\\\\./g\" \"d:/servis-hp/resources/views/teknisi/show.blade.php\")",
+      "Bash(php \"d:/servis-hp/artisan\" view:clear)",
+      "Bash(php \"d:/servis-hp/artisan\" config:clear)",
+      "Bash(php \"d:/servis-hp/artisan\" cache:clear)",
+      "PowerShell(Test-NetConnection -ComputerName 127.0.0.1 -Port 3306 -InformationLevel Quiet -WarningAction SilentlyContinue)",
+      "Bash(php artisan *)",
+      "Bash(php -r 'require '\\\\''vendor/autoload.php'\\\\''; $app = require '\\\\''bootstrap/app.php'\\\\''; $app->make\\('\\\\''Illuminate\\\\Contracts\\\\Console\\\\Kernel'\\\\''\\)->bootstrap\\(\\); echo '\\\\''OK: '\\\\'' . count\\(\\\\App\\\\Models\\\\ServisHp::$statusConfig\\) . '\\\\'' statuses'\\\\'';')"
+    ]
+  }
+}

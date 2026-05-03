@@ -7,9 +7,16 @@ use Illuminate\Http\Request;
 
 class TrackingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('public.tracking');
+        $servis = null;
+        // Support auto-fill dari query string ?tiket=SHP...
+        if ($request->has('tiket')) {
+            $servis = ServisHp::with('riwayatStatus.user')
+                ->where('nomor_tiket', strtoupper(trim($request->tiket)))
+                ->first();
+        }
+        return view('tracking.index', compact('servis'));
     }
 
     public function cek(Request $request)
@@ -26,6 +33,6 @@ class TrackingController extends Controller
             return back()->withErrors(['nomor_tiket' => 'Nomor tiket tidak ditemukan.'])->withInput();
         }
 
-        return view('public.tracking', compact('servis'));
+        return view('tracking.index', compact('servis'));
     }
 }
